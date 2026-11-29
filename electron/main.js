@@ -1,4 +1,4 @@
-import { app, BrowserWindow, net, protocol } from 'electron'
+import { app, BrowserWindow, nativeTheme, net, protocol } from 'electron'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import path from 'node:path'
@@ -42,7 +42,9 @@ app.whenReady().then(async () => {
   const port = await freePort()
   startCore(port)
 
-  win = new BrowserWindow({ width: 1000, height: 700, backgroundColor: '#15171d', autoHideMenuBar: true })
+  // Matches --bg-sidebar in src/styles/tokens.css, so there's no flash before the UI paints.
+  const backgroundColor = nativeTheme.shouldUseDarkColors ? '#0b0b0c' : '#f3f3f1'
+  win = new BrowserWindow({ width: 1100, height: 720, minWidth: 720, minHeight: 480, backgroundColor, autoHideMenuBar: true })
   win.loadURL(`${uiUrl}?core=${port}`)
 })
 
