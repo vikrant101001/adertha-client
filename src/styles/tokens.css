@@ -50,25 +50,24 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg-sidebar: #f3f3f1;
-    --bg: #fbfbfa;
-    --surface: #ffffff;
-    --surface-hover: #f2f2f0;
-    --surface-active: #eaeae7;
-    --border: rgba(0, 0, 0, 0.07);
-    --border-strong: rgba(0, 0, 0, 0.12);
-    --text: #1c1c1b;
-    --text-muted: #5e5d59;
-    --text-subtle: #908f8a;
-    --accent: #3f5b8c;
-    --accent-hover: #34507f;
-    --accent-contrast: #ffffff;
-    --accent-soft: rgba(63, 91, 140, 0.1);
-    --danger: #c2413f;
-    --success: #2f8a5c;
-    --shadow-pop: 0 24px 48px -16px rgba(0, 0, 0, 0.18);
-  }
+/* Light theme. <html data-theme> is set by features/theme (System / Light / Dark toggle). */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-sidebar: #f3f3f1;
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-hover: #f2f2f0;
+  --surface-active: #eaeae7;
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --text: #1c1c1b;
+  --text-muted: #5e5d59;
+  --text-subtle: #908f8a;
+  --accent: #3f5b8c;
+  --accent-hover: #34507f;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(63, 91, 140, 0.1);
+  --danger: #c2413f;
+  --success: #2f8a5c;
+  --shadow-pop: 0 24px 48px -16px rgba(0, 0, 0, 0.18);
 }

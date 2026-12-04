@@ -1,13 +1,17 @@
 import { useQuery } from '@tanstack/react-query'
+import { CORE } from '../../constants/config.js'
 import { request } from '../../lib/api.js'
 
-/** Polls the core so the app knows when it is up (startup) and if it goes away. */
+/**
+ * Health of the core. Used by CoreGate (wait for startup) and CoreStatus (online dot).
+ * Both share this one query, so it's a single request no matter how many components use it.
+ */
 export function useCoreStatus() {
   return useQuery({
     queryKey: ['core-status'],
     queryFn: () => request('/api/status'),
     retry: true, // keep trying while the core boots
-    retryDelay: 500,
-    refetchInterval: 15_000,
+    retryDelay: CORE.retryDelayMs,
+    refetchInterval: CORE.pollIntervalMs,
   })
 }

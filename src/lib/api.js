@@ -1,6 +1,8 @@
+import { CORE } from '../constants/config.js'
+
 // Single place that talks HTTP to the Adertha core.
-// The desktop shell passes the core's port as ?core=PORT; dev defaults to 8080.
-const port = new URLSearchParams(window.location.search).get('core') ?? 8080
+// The desktop shell passes the core's port as ?core=PORT; dev uses the default.
+const port = new URLSearchParams(window.location.search).get('core') ?? CORE.defaultPort
 export const CORE_URL = `http://127.0.0.1:${port}`
 
 /** Error carrying the core's RFC 9457 Problem Details body (status, title, detail). */

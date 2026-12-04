@@ -1,6 +1,8 @@
 import { useCallback, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '../../components/ui/Button.jsx'
+import { SHORTCUTS } from '../../constants/config.js'
+import { ICON } from '../../constants/ui.js'
 import { useShortcut } from '../../lib/useShortcut.js'
 import { useBoras } from './hooks.js'
 import { BoraList, BoraListSkeleton } from './components/BoraList.jsx'
@@ -12,7 +14,7 @@ export function BorasPage() {
   const boras = useBoras()
   const [creating, setCreating] = useState(false)
   const openCreate = useCallback(() => setCreating(true), [])
-  useShortcut('c', openCreate)
+  useShortcut(SHORTCUTS.newBora, openCreate)
 
   return (
     <div className={styles.page}>
@@ -21,8 +23,8 @@ export function BorasPage() {
           Boras
           {boras.data?.length > 0 && <span className={styles.count}>{boras.data.length}</span>}
         </h1>
-        <Button onClick={openCreate} kbd="C">
-          <Plus size={14} strokeWidth={2} />
+        <Button onClick={openCreate} kbd={SHORTCUTS.newBora.toUpperCase()}>
+          <Plus {...ICON.sm} />
           New Bora
         </Button>
       </header>

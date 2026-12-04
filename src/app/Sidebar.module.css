@@ -34,14 +34,7 @@
   margin-top: auto;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 0 10px;
-  font-size: var(--text-xs);
-  color: var(--text-subtle);
+  padding: 0 4px 0 10px;
 }
-
-.dotOnline, .dotOffline { width: 6px; height: 6px; border-radius: 50%; }
-.dotOnline { background: var(--success); }
-.dotOffline { background: var(--danger); animation: pulse 1.4s ease-in-out infinite; }
-
-@keyframes pulse { 50% { opacity: 0.35; } }
