@@ -1,0 +1,73 @@
+/*
+ * Design tokens. Every colour, size and radius in the app comes from here.
+ * Direction: warm, low-saturation neutrals; one moonlight accent; soft borders;
+ * the sidebar recedes so the content leads.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (darkest → lightest) */
+  --bg-sidebar: #0b0b0c;
+  --bg: #101011;
+  --surface: #161617;
+  --surface-hover: #1c1c1e;
+  --surface-active: #232326;
+
+  /* Lines */
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.11);
+
+  /* Text */
+  --text: #ecebea;
+  --text-muted: #a3a29e;
+  --text-subtle: #6d6c69;
+
+  /* Accent (Adertha moonlight) and states */
+  --accent: #a9bbdb;
+  --accent-hover: #bccbe5;
+  --accent-contrast: #101011;
+  --accent-soft: rgba(169, 187, 219, 0.12);
+  --danger: #e57f7f;
+  --success: #74c69d;
+
+  /* Type */
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-brand: Georgia, 'Times New Roman', serif;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-md: 13.5px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow-pop: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Light theme. <html data-theme> is set by features/theme (System / Light / Dark toggle). */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg-sidebar: #f3f3f1;
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-hover: #f2f2f0;
+  --surface-active: #eaeae7;
+  --border: rgba(0, 0, 0, 0.07);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --text: #1c1c1b;
+  --text-muted: #5e5d59;
+  --text-subtle: #908f8a;
+  --accent: #3f5b8c;
+  --accent-hover: #34507f;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(63, 91, 140, 0.1);
+  --danger: #c2413f;
+  --success: #2f8a5c;
+  --shadow-pop: 0 24px 48px -16px rgba(0, 0, 0, 0.18);
+}

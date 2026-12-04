@@ -1,0 +1,22 @@
+.toggle {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.option {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-subtle);
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+.option:hover { color: var(--text-muted); }
+.option[aria-checked='true'] { background: var(--surface-active); color: var(--text); }

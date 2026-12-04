@@ -1,0 +1,15 @@
+.shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  background: var(--bg-sidebar);
+}
+
+/* Content sits on a slightly lighter, rounded panel inset from the sidebar. */
+.main {
+  margin: 8px 8px 8px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+}
