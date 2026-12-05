@@ -1,0 +1,25 @@
+.splash {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, var(--surface) 0%, var(--bg) 60%);
+}
+
+.brand {
+  font-family: var(--font-brand);
+  font-weight: 400;
+  font-size: 44px;
+  letter-spacing: 0.25em;
+  text-indent: 0.25em;
+  color: var(--accent);
+}
+
+.status {
+  color: var(--text-subtle);
+  font-size: var(--text-sm);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse { 50% { opacity: 0.4; } }

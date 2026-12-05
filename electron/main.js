@@ -3,21 +3,22 @@ import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { APP_SCHEME, APP_URL, DEV_UI_URL, LOCALHOST, WINDOW } from './config.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const uiDir = path.join(here, '..', 'dist')
 const coreDir = app.isPackaged ? path.join(process.resourcesPath, 'core') : path.join(here, '..', 'build', 'core')
-const uiUrl = process.argv.includes('--dev') ? 'http://localhost:5173/' : 'app://adertha/'
+const uiUrl = process.argv.includes('--dev') ? DEV_UI_URL : APP_URL
 
 let core, win
 
 // Serve the built UI from app://adertha so the core can allow exactly that origin.
-protocol.registerSchemesAsPrivileged([{ scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }])
+protocol.registerSchemesAsPrivileged([{ scheme: APP_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true } }])
 
 function freePort() {
   return new Promise((resolve, reject) => {
     const srv = createServer().on('error', reject)
-    srv.listen(0, '127.0.0.1', () => {
+    srv.listen(0, LOCALHOST, () => {
       const { port } = srv.address()
       srv.close(() => resolve(port))
     })
@@ -33,7 +34,7 @@ if (!app.requestSingleInstanceLock()) app.quit()
 app.on('second-instance', () => win?.focus())
 
 app.whenReady().then(async () => {
-  protocol.handle('app', (req) => {
+  protocol.handle(APP_SCHEME, (req) => {
     const file = path.join(uiDir, decodeURIComponent(new URL(req.url).pathname))
     if (path.relative(uiDir, file).startsWith('..')) return new Response('Not found', { status: 404 })
     return net.fetch(pathToFileURL(file.endsWith(path.sep) ? path.join(file, 'index.html') : file).toString())
@@ -42,7 +43,9 @@ app.whenReady().then(async () => {
   const port = await freePort()
   startCore(port)
 
-  win = new BrowserWindow({ width: 1000, height: 700, backgroundColor: '#15171d', autoHideMenuBar: true })
+  // Hidden until the UI has painted in its own theme, so there's no flash and no colour to hardcode here.
+  win = new BrowserWindow({ ...WINDOW, show: false, autoHideMenuBar: true })
+  win.once('ready-to-show', () => win.show())
   win.loadURL(`${uiUrl}?core=${port}`)
 })
 
