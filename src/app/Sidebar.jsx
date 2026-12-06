@@ -1,23 +1,25 @@
+import { NavLink } from 'react-router'
 import { APP_NAME, NAV_ITEMS } from '../constants/app.js'
 import { ICON } from '../constants/ui.js'
 import { CoreStatus } from '../features/core/CoreStatus.jsx'
 import { ThemeToggle } from '../features/theme/ThemeToggle.jsx'
 import styles from './Sidebar.module.css'
 
-// Single screen for now; becomes router state when there are more pages.
-const ACTIVE_ITEM = NAV_ITEMS[0].id
-
 export function Sidebar() {
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.brand}>{APP_NAME}</div>
+      <div className={styles.brand} title={APP_NAME}>
+        <span className={styles.full}>{APP_NAME}</span>
+        <span className={styles.short} aria-hidden>{APP_NAME[0]}</span>
+      </div>
 
       <nav className={styles.nav}>
-        {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
-          <a key={id} className={styles.item} aria-current={id === ACTIVE_ITEM ? 'page' : undefined}>
+        {/* NavLink sets aria-current="page" on its route and every page under it. */}
+        {NAV_ITEMS.map(({ id, label, icon: Icon, to }) => (
+          <NavLink key={id} to={to} className={styles.item} title={label}>
             <Icon {...ICON.md} />
-            {label}
-          </a>
+            <span className={styles.label}>{label}</span>
+          </NavLink>
         ))}
       </nav>
 

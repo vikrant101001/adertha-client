@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { Dialog } from '../../../components/ui/Dialog.jsx'
 import { Field } from '../../../components/ui/Field.jsx'
 import { Button } from '../../../components/ui/Button.jsx'
+import { BORA_LIMITS as LIMITS } from '../../../constants/bora.js'
 import { useCreateBora } from '../hooks.js'
 import styles from './CreateBoraDialog.module.css'
 
-// Limits mirror the core's validation (Bora.NAME_MAX etc.).
-const LIMITS = { name: 100, vision: 500, description: 5000 }
 const SUBMIT_HINT = /Mac/.test(navigator.platform) ? '⌘ ↵' : 'Ctrl ↵'
 
 export function CreateBoraDialog({ open, onClose }) {

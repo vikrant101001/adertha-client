@@ -1,0 +1,60 @@
+.edges {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire { fill: none; stroke-width: 1; transition: stroke 300ms var(--ease), opacity 300ms var(--ease); }
+
+/* To an empty slot: dashed, inviting. */
+.slot .wire { stroke: var(--border-strong); stroke-dasharray: 3 4; }
+
+/* Between real parts. */
+.lit .wire { stroke: color-mix(in srgb, var(--accent) 50%, transparent); }
+
+/* On the active part's path back to the design doc. */
+.path .wire { stroke: var(--accent); stroke-width: 1.5; }
+
+/* While a part is active, everything off its path steps back. */
+.edges[data-focusing='true'] g:not(.path) { opacity: 0.35; }
+
+/* Arrowheads, one per wire style. */
+.arrow_slot { fill: var(--border-strong); }
+.arrow_lit { fill: color-mix(in srgb, var(--accent) 50%, transparent); }
+.arrow_path { fill: var(--accent); }
+
+/* A short bright dash that runs down the wire, then fades. */
+.spark {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  filter: drop-shadow(0 0 3px var(--accent));
+  animation: travel 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.lit .spark { animation-duration: 4s; opacity: 0.7; }
+.path .spark { animation-duration: 1.6s; stroke-width: 2; }
+
+@keyframes travel {
+  0% { stroke-dashoffset: 14; opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+/* The wire following the pointer while connecting two parts. */
+.pending {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  animation: march 600ms linear infinite;
+}
+@keyframes march { to { stroke-dashoffset: -9; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spark { display: none; }
+  .pending { animation: none; }
+}

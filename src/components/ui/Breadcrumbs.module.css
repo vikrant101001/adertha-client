@@ -1,0 +1,36 @@
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.crumb {
+  flex: none;
+  color: var(--text-subtle);
+  text-decoration: none;
+  cursor: default;
+  transition: color 120ms var(--ease);
+}
+.crumb:hover { color: var(--text-muted); }
+
+/* The current page gives way first when space runs out. */
+.current {
+  min-width: 0;
+  color: var(--text);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brand {
+  font-family: var(--font-brand);
+  font-size: var(--text-lg);
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+.brand:hover { color: var(--accent-hover); }
+
+.sep { flex: none; color: var(--text-subtle); }

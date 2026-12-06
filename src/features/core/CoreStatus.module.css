@@ -11,3 +11,8 @@
 .offline { background: var(--danger); animation: pulse 1.4s ease-in-out infinite; }
 
 @keyframes pulse { 50% { opacity: 0.35; } }
+
+/* The sidebar collapses to icons on narrow windows; the dot alone remains (text is in the tooltip). */
+@media (max-width: 860px) {
+  .text { display: none; }
+}

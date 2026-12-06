@@ -1,0 +1,98 @@
+/* Sizes inside the flow use cqw: a share of the canvas width, so the flow scales with the window. */
+.canvas {
+  container-type: inline-size;
+  overflow-x: auto;
+  padding-bottom: 8px; /* room for the lit nodes' glow above a scrollbar */
+}
+.canvas[data-connecting='true'] { cursor: grabbing; user-select: none; }
+
+/* Wires are drawn in an SVG layer behind the nodes, so nodes sit above it. */
+.flow {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.root {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100cqw);
+}
+
+/* One row per level of parts; the gap between rows holds the wires and the "Add below" handle. */
+.level {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2cqw, 16px);
+  margin-top: 76px;
+  padding: 0 4px;
+}
+
+.stats {
+  display: flex;
+  gap: 14px;
+  margin-top: 48px;
+  color: var(--text-subtle);
+  font-size: var(--text-xs);
+}
+.stat strong { color: var(--text-muted); font-weight: 600; }
+
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  max-width: min(560px, 100cqw);
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+  color: var(--text-subtle);
+  font-size: var(--text-xs);
+}
+.shortcuts li { display: flex; align-items: center; gap: 6px; }
+
+.kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: var(--text-xs);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Bottom-of-window hint while connecting, and a confirmation after. */
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 24px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: rise 180ms var(--ease);
+  pointer-events: none;
+}
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 6px); } }

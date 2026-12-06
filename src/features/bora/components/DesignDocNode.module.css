@@ -1,0 +1,177 @@
+/* The root block of the flow: large, centred, and the one thing on the page asking for attention. */
+.node {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  min-height: 208px;
+  display: flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--accent-soft), transparent 70%),
+    var(--surface);
+  transition: border-color 160ms var(--ease);
+}
+.node[data-state='empty'] { border-style: dashed; }
+.node[data-state='empty']:hover,
+.node[data-state='choosing'] { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+/* Empty: the whole block is the button. */
+.start {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 32px;
+  border: none;
+  border-radius: inherit;
+  background: none;
+  cursor: default;
+}
+
+.startIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--accent);
+  transition: transform 200ms var(--ease);
+}
+.start:hover .startIcon { transform: translateY(-2px); }
+
+.startTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.startSubtitle { color: var(--text-muted); }
+
+/* Choosing: three ways in. */
+.choose {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  animation: enter 160ms var(--ease);
+}
+
+.chooseHeader { display: flex; align-items: center; justify-content: space-between; }
+
+.chooseTitle { font-weight: 600; }
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-subtle);
+  cursor: default;
+}
+.close:hover { background: var(--surface-hover); color: var(--text); }
+
+.options {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: default;
+  transition: border-color 120ms var(--ease), background 120ms var(--ease);
+}
+.option:not(:disabled):hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: var(--surface-hover); }
+.option:disabled { cursor: default; }
+.option:disabled > :not(.optionHint) { opacity: 0.45; }
+
+.optionIcon { margin-bottom: 12px; color: var(--accent); }
+
+.optionLabel { font-weight: 500; }
+
+.optionHint { color: var(--text-subtle); font-size: var(--text-xs); }
+
+.soon {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-active);
+  color: var(--text-muted);
+}
+
+/* Linked: the doc is in. */
+.linked {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px;
+}
+.linked .startIcon { margin: 0; }
+
+.linkedText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+.linkedLabel {
+  color: var(--text-subtle);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.linkedTitle {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.linkedActions { display: flex; align-items: center; gap: 8px; }
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: default;
+}
+.open:hover { background: var(--accent-soft); }
+
+@keyframes enter { from { opacity: 0; transform: translateY(4px); } }
+
+/* Narrow block: stack the options and let the linked doc's actions wrap underneath. */
+@container (max-width: 480px) {
+  .start { padding: 24px 16px; }
+  .options { grid-template-columns: 1fr; }
+  .option { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+  .optionIcon { margin: 0; }
+  .optionHint { margin-left: auto; }
+  .linked { flex-wrap: wrap; padding: 20px; }
+  .linkedActions { width: 100%; justify-content: flex-end; }
+}

@@ -1,18 +1,11 @@
 import { CoreGate } from '../features/core/CoreGate.jsx'
-import { BorasPage } from '../features/boras/BorasPage.jsx'
-import { Sidebar } from './Sidebar.jsx'
-import styles from './App.module.css'
+import { AppRoutes } from './AppRoutes.jsx'
 
-/** Layout only: the core gate, the sidebar and the current page. */
+/** The core gate, then whichever layout + page the route picks. */
 export function App() {
   return (
     <CoreGate>
-      <div className={styles.shell}>
-        <Sidebar />
-        <main className={styles.main}>
-          <BorasPage />
-        </main>
-      </div>
+      <AppRoutes />
     </CoreGate>
   )
 }

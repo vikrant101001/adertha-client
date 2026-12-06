@@ -1,0 +1,30 @@
+.shell {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--bg-sidebar);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+  padding: 10px 16px 10px 20px;
+}
+
+.controls {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main {
+  margin: 0 8px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: auto;
+}

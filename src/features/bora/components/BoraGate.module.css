@@ -1,0 +1,8 @@
+.status {
+  margin-top: 14vh;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.link { color: var(--accent); }

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, net, protocol } from 'electron'
+import { app, BrowserWindow, net, protocol, shell } from 'electron'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:net'
 import path from 'node:path'
@@ -46,6 +46,11 @@ app.whenReady().then(async () => {
   // Hidden until the UI has painted in its own theme, so there's no flash and no colour to hardcode here.
   win = new BrowserWindow({ ...WINDOW, show: false, autoHideMenuBar: true })
   win.once('ready-to-show', () => win.show())
+  // Links that open a new window (e.g. a Bora's design doc) go to the system browser; nothing opens inside the app.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//.test(url)) shell.openExternal(url)
+    return { action: 'deny' }
+  })
   win.loadURL(`${uiUrl}?core=${port}`)
 })
 
